@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TV Size Calculator — Platinum Interiors</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5A8;
+    --gold-dark: #8B6B3D;
+    --black: #0A0A0A;
+    --off-black: #111111;
+    --charcoal: #1A1A1A;
+    --mid: #2A2A2A;
+    --soft: #3A3A3A;
+    --muted: #888888;
+    --light: #CCCCCC;
+    --white: #F5F2EC;
+    --cream: #FAF8F4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle grid texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,169,110,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,169,110,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    z-index: 10;
+    padding: 2.5rem 4rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .logo-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .logo-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .header-rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,169,110,0.3), transparent);
+    margin: 0 2.5rem;
+  }
+
+  .header-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 4rem 2rem 3rem;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    max-width: 440px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    position: relative;
+    z-index: 10;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  /* ── PANEL ── */
+  .panel {
+    background: var(--off-black);
+    border: 1px solid rgba(201,169,110,0.15);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .panel-header {
+    padding: 1.25rem 1.75rem;
+    border-bottom: 1px solid rgba(201,169,110,0.1);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .panel-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+
+  .panel-title {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .panel-body {
+    padding: 1.75rem;
+  }
+
+  /* ── UNIT TOGGLE ── */
+  .unit-toggle {
+    display: flex;
+    background: var(--charcoal);
+    border-radius: 3px;
+    padding: 3px;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(201,169,110,0.1);
+  }
+
+  .unit-btn {
+    flex: 1;
+    padding: 0.6rem;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.25s ease;
+  }
+
+  .unit-btn.active {
+    background: var(--gold);
+    color: var(--black);
+    font-weight: 500;
+  }
+
+  /* ── SLIDER GROUP ── */
+  .slider-group {
+    margin-bottom: 2rem;
+  }
+
+  .slider-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 0.75rem;
+  }
+
+  .slider-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .slider-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--gold);
+  }
+
+  .slider-value span {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 1px;
+    background: rgba(201,169,110,0.2);
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--black);
+    box-shadow: 0 0 0 1px var(--gold);
+    transition: transform 0.15s ease;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--black);
+    cursor: pointer;
+  }
+
+  /* ── RESULT DISPLAY ── */
+  .result-panel {
+    background: var(--charcoal);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 4px;
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .result-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .result-eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .result-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    transition: all 0.3s ease;
+  }
+
+  .result-unit {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: var(--gold-dark);
+    vertical-align: super;
+  }
+
+  .result-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+  }
+
+  /* ── RANGE PILLS ── */
+  .range-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .range-pill {
+    background: var(--mid);
+    border-radius: 3px;
+    padding: 0.9rem 0.5rem;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: border-color 0.3s ease;
+  }
+
+  .range-pill.highlighted {
+    border-color: rgba(201,169,110,0.4);
+    background: rgba(201,169,110,0.05);
+  }
+
+  .range-pill-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: var(--white);
+  }
+
+  .range-pill-lbl {
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  /* ── ADVISORY ── */
+  .advisory {
+    border-left: 2px solid var(--gold);
+    padding: 0.75rem 1rem;
+    background: rgba(201,169,110,0.04);
+    border-radius: 0 3px 3px 0;
+    font-size: 0.78rem;
+    color: var(--light);
+    line-height: 1.7;
+    display: none;
+  }
+
+  .advisory.visible { display: block; }
+
+  .advisory strong {
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* ── TV VISUALISER ── */
+  .tv-visual-wrap {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .scene-container {
+    width: 100%;
+    position: relative;
+    background: #0D0D0D;
+    border-radius: 3px;
+    border: 1px solid rgba(201,169,110,0.08);
+    overflow: hidden;
+    height: 260px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 1.5rem;
+  }
+
+  .floor-line {
+    position: absolute;
+    bottom: 68px;
+    left: 0; right: 0;
+    height: 1px;
+    background: rgba(201,169,110,0.1);
+  }
+
+  .tv-wrapper {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  .tv-frame {
+    background: #1C1C1C;
+    border: 2px solid #333;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.4s ease;
+  }
+
+  .tv-screen {
+    background: #0A0A14;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .tv-screen-size {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: rgba(201,169,110,0.8);
+    font-weight: 300;
+  }
+
+  .tv-screen-label {
+    font-size: 0.45rem;
+    letter-spacing: 0.2em;
+    color: rgba(201,169,110,0.4);
+    text-transform: uppercase;
+  }
+
+  .tv-stand {
+    width: 3px;
+    background: #2A2A2A;
+    transition: height 0.4s ease;
+  }
+
+  .tv-base {
+    width: 40px;
+    height: 4px;
+    background: #2A2A2A;
+    border-radius: 2px;
+  }
+
+  /* sofa */
+  .sofa {
+    position: absolute;
+    bottom: 72px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: left 0.4s ease;
+  }
+
+  .sofa-body {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+  }
+
+  .sofa-arm {
+    width: 14px;
+    height: 22px;
+    background: #3A2E22;
+    border-radius: 3px 3px 0 0;
+    border: 1px solid #4A3C2C;
+  }
+
+  .sofa-seat {
+    width: 60px;
+    height: 18px;
+    background: #4A3C2C;
+    border-radius: 2px 2px 0 0;
+    border: 1px solid #5A4A38;
+  }
+
+  .sofa-back {
+    width: 88px;
+    height: 14px;
+    background: #3A2E22;
+    border-radius: 2px;
+    border: 1px solid #4A3C2C;
+    margin-bottom: 2px;
+    position: absolute;
+    bottom: 18px;
+  }
+
+  .sofa-legs {
+    display: flex;
+    gap: 50px;
+  }
+
+  .sofa-leg {
+    width: 6px;
+    height: 8px;
+    background: #2A2018;
+    border-radius: 0 0 2px 2px;
+  }
+
+  /* distance arrow */
+  .dist-arrow {
+    position: absolute;
+    bottom: 74px;
+    display: flex;
+    align-items: center;
+    transition: all 0.4s ease;
+  }
+
+  .dist-line {
+    height: 1px;
+    background: rgba(201,169,110,0.4);
+    flex: 1;
+    transition: width 0.4s ease;
+  }
+
+  .dist-label-scene {
+    position: absolute;
+    bottom: 82px;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: rgba(201,169,110,0.6);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* ── REFERENCE TABLE ── */
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+  }
+
+  .ref-table th {
+    text-align: left;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  .ref-table td {
+    padding: 0.65rem 0.75rem;
+    color: var(--light);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.2s ease;
+  }
+
+  .ref-table tr:hover td { background: rgba(201,169,110,0.04); }
+
+  .ref-table tr.active-row td {
+    background: rgba(201,169,110,0.08);
+    color: var(--gold-light);
+  }
+
+  .ref-table tr.active-row td:first-child {
+    border-left: 2px solid var(--gold);
+  }
+
+  /* ── GOLDEN RULES ── */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 1.75rem;
+  }
+
+  .rule-item {
+    padding: 1.25rem;
+    background: var(--charcoal);
+    border-radius: 3px;
+    border: 1px solid rgba(201,169,110,0.08);
+    transition: border-color 0.3s ease;
+  }
+
+  .rule-item:hover { border-color: rgba(201,169,110,0.25); }
+
+  .rule-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    color: rgba(201,169,110,0.15);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .rule-heading {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .rule-text {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── FORMULA BAR ── */
+  .formula-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1.25rem 1.75rem;
+    background: rgba(201,169,110,0.04);
+    border-top: 1px solid rgba(201,169,110,0.1);
+    border-bottom: 1px solid rgba(201,169,110,0.1);
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .formula-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .formula-eq {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+
+  .formula-eq em { color: var(--gold); font-style: normal; }
+
+  .formula-desc {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .formula-divider {
+    width: 1px;
+    height: 30px;
+    background: rgba(201,169,110,0.2);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 10;
+    border-top: 1px solid rgba(201,169,110,0.1);
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+  }
+
+  .footer-copy {
+    font-size: 0.65rem;
+    color: var(--soft);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up { animation: fadeUp 0.7s ease forwards; }
+  .fade-up-1 { animation-delay: 0.1s; opacity: 0; }
+  .fade-up-2 { animation-delay: 0.25s; opacity: 0; }
+  .fade-up-3 { animation-delay: 0.4s; opacity: 0; }
+  .fade-up-4 { animation-delay: 0.55s; opacity: 0; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 800px) {
+    header { padding: 1.5rem 1.5rem 0; }
+    .header-rule { display: none; }
+    .header-tag { display: none; }
+    .main { grid-template-columns: 1fr; padding: 0 1rem 4rem; }
+    footer { padding: 1.5rem; }
+    .rules-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="fade-up fade-up-1">
+  <div class="logo">
+    <div class="logo-mark">Platinum</div>
+    <div class="logo-sub">Interiors</div>
+  </div>
+  <div class="header-rule"></div>
+  <div class="header-tag">Est. in excellence</div>
+</header>
+
+<div class="hero fade-up fade-up-2">
+  <div class="hero-eyebrow">The Science of Perfect Viewing</div>
+  <h1 class="hero-title">TV Size &amp; Distance<br><em>Calculator</em></h1>
+  <p class="hero-desc">Precision-engineered to find the ideal television size for your living space, based on expert interior design principles.</p>
+</div>
+
+<div class="main">
+
+  <!-- LEFT: Controls -->
+  <div>
+    <div class="panel fade-up fade-up-3">
+      <div class="panel-header">
+        <div class="panel-dot"></div>
+        <div class="panel-title">Your Room Parameters</div>
+      </div>
+      <div class="panel-body">
+
+        <div class="unit-toggle">
+          <button class="unit-btn active" id="btn-ft" onclick="setUnit('ft')">Feet &amp; Inches</button>
+          <button class="unit-btn" id="btn-m" onclick="setUnit('m')">Metres &amp; cm</button>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label-row">
+            <span class="slider-label">Viewing Distance</span>
+            <span class="slider-value" id="dist-display">10 <span>ft</span></span>
+          </div>
+          <input type="range" id="dist-slider" min="4" max="20" value="10" step="1" oninput="onDistChange()">
+        </div>
+
+        <div class="result-panel">
+          <div class="result-eyebrow">Ideal TV Size</div>
+          <div class="result-number" id="result-num">55<span class="result-unit">"</span></div>
+          <div class="result-label">inches diagonal</div>
+        </div>
+
+        <div class="range-grid">
+          <div class="range-pill" id="pill-min">
+            <div class="range-pill-val" id="range-min">43"</div>
+            <div class="range-pill-lbl">Minimum</div>
+          </div>
+          <div class="range-pill highlighted" id="pill-ideal">
+            <div class="range-pill-val" id="range-ideal">55"</div>
+            <div class="range-pill-lbl">Ideal</div>
+          </div>
+          <div class="range-pill" id="pill-max">
+            <div class="range-pill-val" id="range-max">65"</div>
+            <div class="range-pill-lbl">Maximum</div>
+          </div>
+        </div>
+
+        <div class="advisory" id="advisory"></div>
+
+      </div>
+
+      <div class="formula-bar">
+        <div class="formula-item">
+          <div class="formula-eq">Size = <em>Distance ÷ 1.6</em></div>
+          <div class="formula-desc">SMPTE standard · 30° FOV</div>
+        </div>
+        <div class="formula-divider"></div>
+        <div class="formula-item">
+          <div class="formula-eq">4K allows <em>+1 size tier</em></div>
+          <div class="formula-desc">Higher pixel density</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reference Table -->
+    <div class="panel" style="margin-top:1.5rem;">
+      <div class="panel-header">
+        <div class="panel-dot"></div>
+        <div class="panel-title">Quick Reference Chart</div>
+      </div>
+      <div style="padding: 0.5rem 0;">
+        <table class="ref-table" id="ref-table">
+          <thead>
+            <tr>
+              <th>Distance</th>
+              <th>Min size</th>
+              <th>Ideal size</th>
+              <th>Max size</th>
+            </tr>
+          </thead>
+          <tbody id="ref-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Visualiser + Rules -->
+  <div>
+    <div class="panel fade-up fade-up-4">
+      <div class="panel-header">
+        <div class="panel-dot"></div>
+        <div class="panel-title">Room Visualiser</div>
+      </div>
+      <div class="tv-visual-wrap">
+        <div class="scene-container" id="scene">
+          <div class="floor-line"></div>
+
+          <!-- TV -->
+          <div class="tv-wrapper" id="tv-wrapper">
+            <div class="tv-frame" id="tv-frame">
+              <div class="tv-screen" id="tv-screen">
+                <div class="tv-screen-size" id="tv-screen-size">55"</div>
+                <div class="tv-screen-label">Ideal size</div>
+              </div>
+            </div>
+            <div class="tv-stand" id="tv-stand" style="height:20px;"></div>
+            <div class="tv-base"></div>
+          </div>
+
+          <!-- Sofa -->
+          <div class="sofa" id="sofa-el">
+            <div class="sofa-back"></div>
+            <div class="sofa-body">
+              <div class="sofa-arm"></div>
+              <div class="sofa-seat"></div>
+              <div class="sofa-arm"></div>
+            </div>
+            <div class="sofa-legs">
+              <div class="sofa-leg"></div>
+              <div class="sofa-leg"></div>
+            </div>
+          </div>
+
+          <!-- Distance label -->
+          <div class="dist-label-scene" id="dist-label-scene" style="left:50%; transform:translateX(-50%); bottom:74px;">
+            ← 10 ft viewing distance →
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Golden Rules -->
+      <div class="panel-header" style="border-top: 1px solid rgba(201,169,110,0.1);">
+        <div class="panel-dot"></div>
+        <div class="panel-title">Expert Golden Rules</div>
+      </div>
+      <div class="rules-grid">
+        <div class="rule-item">
+          <div class="rule-num">01</div>
+          <div class="rule-heading">30° Field of View</div>
+          <div class="rule-text">The SMPTE standard. Your eye comfortably captures 30° — the origin of the ÷1.6 formula used by interior designers worldwide.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">02</div>
+          <div class="rule-heading">Eye-Level Placement</div>
+          <div class="rule-text">TV center at 42–48 inches from the floor when seated. Most people hang far too high — causing neck strain and poor proportion.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">03</div>
+          <div class="rule-heading">Two-Thirds Rule</div>
+          <div class="rule-text">TV width should never exceed ⅔ of the furniture or wall it occupies. A dominant TV kills the balance of the entire room.</div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">04</div>
+          <div class="rule-heading">4K Exception</div>
+          <div class="rule-text">4K resolution lets you sit 1.5× closer without seeing pixels — meaning you can safely step up one size category for the same distance.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-brand">Platinum Interiors</div>
+  <div class="footer-copy">TV Size Calculator · Based on SMPTE & THX expert standards</div>
+</footer>
+
+<script>
+  const TV_SIZES = [24,32,40,43,50,55,65,75,85,98];
+  let unit = 'ft';
+
+  function nearestSize(val) {
+    return TV_SIZES.reduce((a, b) => Math.abs(b - val) < Math.abs(a - val) ? b : a);
+  }
+
+  function calcFromFt(ft) {
+    const inches = ft * 12;
+    return {
+      ideal: nearestSize(Math.round(inches / 1.6)),
+      min:   nearestSize(Math.round(inches / 2.0)),
+      max:   nearestSize(Math.round(inches / 1.2))
+    };
+  }
+
+  function setUnit(u) {
+    unit = u;
+    document.getElementById('btn-ft').classList.toggle('active', u === 'ft');
+    document.getElementById('btn-m').classList.toggle('active', u === 'm');
+    const s = document.getElementById('dist-slider');
+    if (u === 'ft') { s.min = 4; s.max = 20; s.step = 1; s.value = 10; }
+    else            { s.min = 12; s.max = 61; s.step = 1; s.value = 30; }
+    onDistChange();
+  }
+
+  function getFt() {
+    const raw = parseInt(document.getElementById('dist-slider').value);
+    return unit === 'ft' ? raw : raw / 3.281;
+  }
+
+  function getDisplayDist() {
+    const raw = parseInt(document.getElementById('dist-slider').value);
+    if (unit === 'ft') return raw + ' ft';
+    return (raw / 10).toFixed(1) + ' m';
+  }
+
+  function onDistChange() {
+    const ft = getFt();
+    const { ideal, min, max } = calcFromFt(ft);
+    const distText = getDisplayDist();
+
+    document.getElementById('dist-display').innerHTML = unit === 'ft'
+      ? `${Math.round(ft)} <span>ft</span>`
+      : `${(ft * 0.3048).toFixed(1)} <span>m</span>`;
+
+    document.getElementById('result-num').innerHTML = ideal + '<span class="result-unit">"</span>';
+    document.getElementById('range-min').textContent   = min + '"';
+    document.getElementById('range-ideal').textContent = ideal + '"';
+    document.getElementById('range-max').textContent   = max + '"';
+
+    // Advisory
+    const adv = document.getElementById('advisory');
+    if (ft < 5) {
+      adv.innerHTML = '<strong>Too close:</strong> Eye strain risk even at minimum size. Consider rearranging your furniture layout.';
+      adv.classList.add('visible');
+    } else if (ft > 17) {
+      adv.innerHTML = '<strong>Very large space:</strong> At this distance, a projector system may deliver a superior cinematic experience.';
+      adv.classList.add('visible');
+    } else if (ideal >= 75) {
+      adv.innerHTML = '<strong>Design note:</strong> For TVs 75" and above, ensure your wall can carry the weight and consider a full-motion mount.';
+      adv.classList.add('visible');
+    } else {
+      adv.classList.remove('visible');
+    }
+
+    updateVisualiser(ft, ideal);
+    buildTable(ft);
+
+    document.getElementById('dist-label-scene').textContent = '← ' + distText + ' viewing distance →';
+  }
+
+  function updateVisualiser(ft, idealSize) {
+    const scene = document.getElementById('scene');
+    const sceneW = scene.offsetWidth || 400;
+    const sceneH = 260;
+
+    // Scale TV proportionally: 55" TV = ~80px wide in scene
+    const tvScale = idealSize / 55;
+    const tvW = Math.round(Math.max(50, Math.min(160, 80 * tvScale)));
+    const tvH = Math.round(tvW * 0.56);
+
+    const frame = document.getElementById('tv-frame');
+    const screen = document.getElementById('tv-screen');
+    frame.style.width  = tvW + 'px';
+    frame.style.height = tvH + 'px';
+    screen.style.width  = (tvW - 8) + 'px';
+    screen.style.height = (tvH - 8) + 'px';
+
+    const screenSizeEl = document.getElementById('tv-screen-size');
+    screenSizeEl.style.fontSize = Math.max(0.5, Math.min(1.1, tvW / 80)) + 'rem';
+    screenSizeEl.textContent = idealSize + '"';
+  }
+
+  function buildTable(currentFt) {
+    const rows = unit === 'ft'
+      ? [[4,1.2],[6,1.8],[8,2.4],[10,3.0],[12,3.7],[14,4.3],[16,4.9],[18,5.5],[20,6.1]]
+      : [[4,1.2],[6,1.8],[8,2.4],[10,3.0],[12,3.7],[14,4.3],[16,4.9],[18,5.5],[20,6.1]];
+
+    let html = '';
+    rows.forEach(([ft, m]) => {
+      const { ideal, min, max } = calcFromFt(ft);
+      const isActive = Math.abs(ft - currentFt) < 1.5;
+      const distLabel = unit === 'ft' ? ft + ' ft' : m + ' m';
+      html += `<tr class="${isActive ? 'active-row' : ''}">
+        <td>${distLabel}</td>
+        <td>${min}"</td>
+        <td>${ideal}"</td>
+        <td>${max}"</td>
+      </tr>`;
+    });
+    document.getElementById('ref-tbody').innerHTML = html;
+  }
+
+  onDistChange();
+</script>
+</body>
+</html>
